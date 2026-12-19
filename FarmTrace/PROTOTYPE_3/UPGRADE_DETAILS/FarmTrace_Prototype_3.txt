@@ -1,0 +1,75 @@
+# FarmTrace – Prototype 3
+## SIH 2026 | Problem Statement 26232
+### Low-Cost IoT Blockchain Nodes for Farm-to-Fork Traceability
+
+Prototype 3 represents a major hardware and software upgrade of FarmTrace, evolving from an ESP8266-based monitoring system into a more capable ESP32-S3-based IoT traceability platform.
+
+The upgrade focuses on improved processing capability, expanded sensor integration, dedicated offline storage, reliable data synchronization and blockchain-backed traceability.
+
+## Major Upgrades in Prototype 3
+
+### 1. Controller Upgrade: ESP8266 → ESP32-S3 N16R8
+- Upgraded to a more powerful dual-core Xtensa LX7 processor.
+- Increased processing capability for simultaneous sensor acquisition, display handling and communication tasks.
+- Expanded GPIO and peripheral capabilities for integrating multiple sensors, GPS, TFT and UART storage communication.
+- 16 MB Flash and 8 MB Octal PSRAM configuration on the selected N16R8 board.
+
+### 2. Dedicated Offline Storage
+- Added an AI-Thinker ESP32-CAM as a dedicated microSD storage controller.
+- Established UART communication between ESP32-S3 and ESP32-CAM.
+- Implemented local sensor-record logging and retrieval.
+- Added record-level acknowledgement-based offline synchronization to avoid prematurely marking records as delivered.
+
+### 3. Expanded Sensor Integration
+- DHT11 – Temperature and humidity.
+- BMP280 – Atmospheric pressure and temperature.
+- MPU6050 – Acceleration, motion and stability monitoring.
+- MQ-6 – Raw gas-response monitoring.
+- NEO-6M GPS – Location and vehicle speed.
+- Tamper switch – Physical enclosure tampering detection.
+
+### 4. Improved Local Monitoring
+- Integrated an ST7735 TFT display in portrait orientation.
+- Added circular sensor gauges, pressure and speed panels.
+- Added node identity, record ID, online/offline status, GPS and tamper indicators.
+
+### 5. Backend and Blockchain Integration
+- MQTT-based communication with the Python backend.
+- SQLite-based structured sensor-record storage.
+- SHA-256 hash-chain-based record integrity.
+- Smart-contract-based hash anchoring using Solidity and Hardhat.
+
+### 6. Advanced Traceability Dashboard
+- Live sensor monitoring and node status.
+- GPS-based shipment tracking.
+- Trace records and blockchain verification.
+- Shipment, batch and chain-of-custody management.
+- Analytics, alerts and offline synchronization monitoring.
+- Admin and User/Operator application experience planned as the next development stage.
+
+## Technology Stack
+
+- Main Controller: ESP32-S3 N16R8
+- Storage Controller: AI-Thinker ESP32-CAM
+- Sensors: DHT11, BMP280, MPU6050, MQ-6
+- Positioning: NEO-6M GPS
+- Display: ST7735 TFT
+- Firmware: Arduino IDE, C++
+- Communication: UART, Wi-Fi, MQTT
+- Local Storage: microSD
+- Backend: Python, Flask
+- Database: SQLite
+- Blockchain: Solidity, Hardhat, SHA-256
+- Dashboard: HTML, CSS, JavaScript, Leaflet
+
+## Prototype 3 Objective
+
+To establish a low-cost, scalable and reliable IoT-based farm-to-fork traceability node capable of collecting, storing and synchronizing environmental and transportation data, even during network interruptions, while maintaining data integrity through blockchain-backed verification.
+
+## Current Progress
+
+ESP32-S3 hardware migration, multi-sensor integration, TFT monitoring, ESP32-CAM SD storage, offline record recovery and backend/dashboard development. Full end-to-end validation, multi-node deployment and the Admin/User application remain ongoing development goals.
+
+## Suggested GitHub Release Title
+
+FarmTrace Prototype 3 – ESP32-S3 Upgrade | Offline IoT Storage | Blockchain Traceability
